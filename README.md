@@ -6,7 +6,7 @@ The app scans the selected source folder and its subfolders for `.mp4`, `.mov`, 
 
 ## Run the prebuilt AppImage
 
-The AppImage is a separate, large download and is not stored in this repository. When an English AppImage release is available, download it from this repository's **Releases** page.
+The AppImage is a separate, large download and is not stored in this repository. Download the English [v1.0.0 AppImage from Releases](https://github.com/jonashellsen/resolve-pcm-converter/releases/tag/v1.0.0).
 
 1. In your file manager, open the folder containing the downloaded `.AppImage`.
 2. Right-click the file, open **Properties**, and enable **Allow executing file as a program** (the wording may vary by Linux desktop).
@@ -15,11 +15,13 @@ The AppImage is a separate, large download and is not stored in this repository.
 Alternatively, open a terminal in the download folder and run the following, replacing the example filename with the name of the downloaded file:
 
 ```bash
-chmod +x ResolveAudioFixer.AppImage
-./ResolveAudioFixer.AppImage
+chmod +x Resolve-Audio-Fixer.AppImage
+./Resolve-Audio-Fixer.AppImage
 ```
 
 In the app, select a source folder and an output folder, then click **Start Processing**. When processing finishes, use **Open Results Folder** to view the converted files.
+
+Release v1.0.0 was tested on CachyOS with KDE, including conversion and opening the results folder. Other Linux distributions have not been independently tested. If KDE's desktop integration does not launch the AppImage from a deeply nested path, move it to a short path such as `~/Resolve-Audio-Fixer.AppImage`.
 
 ## Run from source
 
@@ -32,11 +34,11 @@ python3 gui.py
 
 On some Linux distributions, Tkinter must also be installed from the system package manager (often the package is named `python3-tk`).
 
-## FFmpeg notice
+## FFmpeg in the v1.0.0 release
 
-The bundled FFmpeg binary's `-L` output identifies it as FFmpeg 7.0.2 static, built with `--enable-gpl --enable-version3`, and reports that it is licensed under the GNU GPL version 3 or later. See [FFmpeg's legal information](https://ffmpeg.org/legal.html) and the [GNU GPL version 3 license](https://www.gnu.org/licenses/gpl-3.0.html).
+The v1.0.0 AppImage uses an Ubuntu 24.04 build of FFmpeg 7.0.2 with built-in codecs only, described as LGPL 2.1-or-later. It does not include the external x264, x265, xvidcore, Rubber Band, or vid.stab libraries used in an earlier test build. The release includes a [matching source-and-notice archive](https://github.com/jonashellsen/resolve-pcm-converter/releases/download/v1.0.0/UBUNTU24-FOLDER-ENV-FIX-COMPLETE-SOURCE-NOTICE-PACKAGE.tar.xz) containing source, notices, build details, and checksums.
 
-The exact corresponding FFmpeg source and build package have not been verified or included here. Those exact source/build details still need to accompany any public release of a binary containing this FFmpeg build. This notice applies only to the bundled FFmpeg binary and does not state that the overall app is license-cleared.
+The archive documents that it does not claim a bit-for-bit reproducible rebuild or provide formal legal clearance. This note describes the bundled FFmpeg build only and does not characterize the overall app's licensing.
 
 ## Files
 
